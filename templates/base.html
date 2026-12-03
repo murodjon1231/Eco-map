@@ -7,27 +7,60 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=5">
 </head>
-<body>
+<body data-lat="{{ school.lat }}" data-lng="{{ school.lng }}">
+  <script>document.documentElement.classList.add("js");</script>
+  <div class="scroll-progress" id="scrollProgress"></div>
   <header class="header">
     <div class="wrap header-inner">
       <a class="logo" href="{{ url_for('index') }}">
-        <span class="logo-pin">📍</span> ECO-MAP
+        <span class="logo-pin" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z" fill="#fff"/><circle cx="12" cy="9.2" r="2.3" fill="#1c8a3c"/></svg>
+        </span>
+        ECO-MAP
       </a>
       <nav class="nav" id="nav">
-        <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' else '' }}"><span class="nav-ico">🏠</span> Bosh sahifa</a>
-        <a href="{{ url_for('xarita') }}" class="{{ 'active' if request.endpoint == 'xarita' else '' }}"><span class="nav-ico">🗺️</span> Xarita</a>
-        <a href="{{ url_for('daraxtlar') }}" class="{{ 'active' if request.endpoint == 'daraxtlar' else '' }}"><span class="nav-ico">🌳</span> Daraxtlar</a>
-        <a href="{{ url_for('eco_signal') }}" class="{{ 'active' if request.endpoint in ['eco_signal','eco_signal_send'] else '' }}"><span class="nav-ico">🔔</span> Eco-Signal</a>
-        <a href="{{ url_for('loyiha') }}" class="{{ 'active' if request.endpoint == 'loyiha' else '' }}"><span class="nav-ico">ℹ️</span> Loyiha haqida</a>
+        <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' else '' }}">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+          Bosh sahifa
+        </a>
+        <a href="{{ url_for('xarita') }}" class="{{ 'active' if request.endpoint == 'xarita' else '' }}">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 4 3 6.2v13.3L9 17.3 15 20l6-2.2V4.5L15 6.7 9 4z"/><path d="M9 4v13.3M15 6.7V20"/></svg>
+          Xarita
+        </a>
+        <a href="{{ url_for('daraxtlar') }}" class="{{ 'active' if request.endpoint in ['daraxtlar','daraxt_pasport'] else '' }}">
+          <svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="6.5" ry="6"/><path d="M12 14.5V21"/><path d="M8 21h8"/></svg>
+          Daraxtlar
+        </a>
+        <a href="{{ url_for('eco_signal') }}" class="{{ 'active' if request.endpoint in ['eco_signal','eco_signal_send'] else '' }}">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+          Eco-Signal
+        </a>
+        <a href="{{ url_for('loyiha') }}" class="{{ 'active' if request.endpoint == 'loyiha' else '' }}">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 8h.01"/></svg>
+          Loyiha haqida
+        </a>
       </nav>
       <div style="display:flex;gap:8px;align-items:center">
+        <button class="icon-btn" type="button" data-modal="search" aria-label="Qidiruv" title="Qidiruv (/)">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
         <button class="menu-btn" id="menuBtn" type="button" aria-label="Menyu">☰</button>
         {% if current_user %}
-          <a class="btn btn-green btn-login" href="{{ url_for('admin') }}">👤 {{ current_user.username }}</a>
+          <a class="btn btn-green btn-login" href="{{ url_for('admin') }}">
+            <span class="user-ava">
+              <svg class="ico" viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="8" r="3.5"/><path d="M5 19c1.6-3.2 4-4.8 7-4.8S17.4 15.8 19 19"/></svg>
+            </span>
+            {{ current_user.username }}
+          </a>
         {% else %}
-          <a class="btn btn-green btn-login" href="{{ url_for('kirish') }}">👤 Kirish</a>
+          <a class="btn btn-green btn-login" href="{{ url_for('kirish') }}">
+            <span class="user-ava">
+              <svg class="ico" viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="8" r="3.5"/><path d="M5 19c1.6-3.2 4-4.8 7-4.8S17.4 15.8 19 19"/></svg>
+            </span>
+            Kirish
+          </a>
         {% endif %}
       </div>
     </div>
@@ -43,21 +76,47 @@
 
   {% block content %}{% endblock %}
 
+  <div class="speed-dial" id="speedDial">
+    <div class="speed-actions">
+      <button type="button" data-modal="search">Qidiruv</button>
+      <button type="button" data-modal="signal">Eco-Signal</button>
+      <button type="button" data-modal="oxygen">Kalkulyator</button>
+      <button type="button" data-modal="quiz">Viktorina</button>
+      <button type="button" data-modal="species">Turlar</button>
+      <button type="button" data-modal="share">Ulashish</button>
+    </div>
+    <button class="fab" id="fabMain" type="button" aria-label="Tezkor amallar" aria-expanded="false">+</button>
+  </div>
+  <button class="to-top" id="toTop" type="button" aria-label="Yuqoriga">↑</button>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div class="modal-root" id="modalRoot" hidden></div>
+
   <footer class="footer">
     <div class="wrap footer-inner">
-      <div class="logo" style="color:#fff"><span class="logo-pin">🍃</span> ECO-MAP</div>
+      <div class="logo">
+        <span class="logo-pin" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 19c6-2 8-8 7-14 5 3 8 8 8 13-6 1-11 3-15 1z" fill="#fff"/><path d="M8 20c2-5 3-9 2-14" stroke="#14632b" fill="none" stroke-width="1.6"/></svg>
+        </span>
+        ECO-MAP
+      </div>
       <div>Yashil kelajak uchun birgalikda!</div>
       <div class="social">
-        <a href="https://t.me/share/url?url=http://127.0.0.1:5000&text=Eco-Map%20237-maktab" target="_blank" rel="noreferrer" title="Telegram">✈</a>
-        <a href="https://www.youtube.com/results?search_query=Yashil+makon" target="_blank" rel="noreferrer" title="YouTube">▶</a>
-        <a href="https://www.facebook.com/sharer/sharer.php?u=http://127.0.0.1:5000" target="_blank" rel="noreferrer" title="Facebook">f</a>
+        <a href="https://t.me/share/url?url=https://github.com/murodjon1231/Eco-map&text=Eco-Map%20237-maktab" target="_blank" rel="noreferrer" title="Telegram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.7 4.3 3.8 10.8c-1.2.5-1.2 1.1-.2 1.4l4.3 1.3 1.7 5.2c.2.6.1.9.7.9.4 0 .6-.2.8-.4l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.8l3.3-15.5c.3-1.3-.5-1.9-1.4-1.5z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/results?search_query=Yashil+makon" target="_blank" rel="noreferrer" title="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18.2 5.7 12 5.7 12 5.7s-6.2 0-7.9.4A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.7.4 7.9.4 7.9.4s6.2 0 7.9-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22.4 12 31 31 0 0 0 22 8.2zM10 15.1V8.9l5.4 3.1L10 15.1z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https://github.com/murodjon1231/Eco-map" target="_blank" rel="noreferrer" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg>
+        </a>
       </div>
       <div>© 2026 Eco-Map. Barcha huquqlar himoyalangan.</div>
     </div>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=5"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

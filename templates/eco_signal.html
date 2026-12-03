@@ -89,12 +89,14 @@
 <script>
   const geoBtn = document.getElementById("sigGeo");
   if (geoBtn) {
+    const tell = (msg, type) => (window.ecoToast ? window.ecoToast(msg, type || "info") : alert(msg));
     geoBtn.onclick = () => {
-      if (!navigator.geolocation) return alert("Geolokatsiya mavjud emas.");
+      if (!navigator.geolocation) return tell("Geolokatsiya mavjud emas.", "error");
       navigator.geolocation.getCurrentPosition(pos => {
         document.getElementById("sigLat").value = pos.coords.latitude.toFixed(6);
         document.getElementById("sigLng").value = pos.coords.longitude.toFixed(6);
-      }, () => alert("Joylashuv ruxsat etilmadi."));
+        tell("Joylashuv olindi.", "success");
+      }, () => tell("Joylashuv ruxsat etilmadi.", "info"));
     };
   }
 </script>

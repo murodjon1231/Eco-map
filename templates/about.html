@@ -8,11 +8,15 @@
     <div class="about-grid">
       <article class="about-card">
         <h3>Maqsad</h3>
-        <p>Maktab va mahalla hududidagi yashil maydonlarning interaktiv xaritasini va har bir daraxtning raqamli pasportini yaratish. QR-kod orqali jamoatchilik nazorati.</p>
+        <p>Zamonaviy IT (veb-dasturlash, GIS va QR) yordamida maktab va mahalla yashil maydonlarining interaktiv xaritasini hamda har bir daraxtning raqamli pasportini yaratish.</p>
       </article>
       <article class="about-card">
         <h3>Hozirgi ko‘rsatkichlar</h3>
         <p>Jami daraxtlar: <b>{{ stats.total }}</b><br>Yashil hududlar: <b>{{ stats.zones }}</b><br>Sog‘lom: <b>{{ stats.healthy }}</b><br>Parvarish kerak: <b>{{ stats.care }}</b><br>Yillik kislorod: ~<b>{{ stats.oxygen }} kg</b></p>
+      </article>
+      <article class="about-card">
+        <h3>Asosiy muammo</h3>
+        <p>Yashil maydonlarning yagona raqamli reyestri yo‘qligi sababli ko‘chatlarning bir qismi suvsizlikdan qurib qoladi. Jamoatchilik tezkor geolokatsiya bilan xabar bera olmaydi.</p>
       </article>
       <article class="about-card">
         <h3>Qanday ishlaydi</h3>
@@ -23,13 +27,29 @@
           <li>Eko-patrul admin panelida holatni yangilash.</li>
         </ol>
       </article>
-      <article class="about-card">
-        <h3>Texnologiya</h3>
-        <p>HTML5, CSS3, JavaScript, Leaflet.js (OpenStreetMap), Python Flask va SQLite. QR-kodlar Python qrcode kutubxonasi bilan yaratiladi.</p>
+      <article class="about-card about-wide">
+        <h3>Tizim arxitekturasi</h3>
+        <table class="table">
+          <tr><th>Qatlam</th><th>Texnologiya</th><th>Vazifasi</th></tr>
+          <tr><td>Frontend</td><td>HTML5, CSS3, JavaScript</td><td>Responsive veb-interfeys, pasport va murojaat formasi</td></tr>
+          <tr><td>Xarita (GIS)</td><td>Leaflet.js + OpenStreetMap</td><td>Rangli markerlar, GPS va filtrlash</td></tr>
+          <tr><td>Backend</td><td>Python Flask</td><td>So‘rovlar, admin panel, autentifikatsiya</td></tr>
+          <tr><td>Ma’lumotlar bazasi</td><td>SQLite</td><td>Daraxtlar, hududlar, foydalanuvchilar, Eco-Signal</td></tr>
+          <tr><td>Identifikatsiya</td><td>Python qrcode</td><td>Har bir daraxt uchun unikal QR-kod</td></tr>
+        </table>
       </article>
       <article class="about-card">
-        <h3>Muammo</h3>
-        <p>Yashil maydonlarning yagona raqamli reyestri yo‘qligi sababli ko‘chatlarning bir qismi suvsizlikdan qurib qoladi. Jamoatchilik tezkor geolokatsiya bilan xabar bera olmaydi.</p>
+        <h3>Amalga oshirish bosqichlari</h3>
+        <ol>
+          <li>1–2-hafta: hududni sektorlarga bo‘lish, GPS va suratlar.</li>
+          <li>3–4-hafta: baza, veb-xarita va admin panel.</li>
+          <li>5-hafta: QR-kodlarni chop etish va mahkamlash.</li>
+          <li>6-hafta: sinov, tuzatish va tanlovga taqdimot.</li>
+        </ol>
+      </article>
+      <article class="about-card">
+        <h3>Kamxarj yechim</h3>
+        <p>Dasturiy ta’minot bepul (Open Source). Boshlang‘ich xarajat: domen/xosting va laminatsiyalangan QR-birka — taxminan 350 000 so‘m.</p>
       </article>
       <article class="about-card">
         <h3>Kutilayotgan natija</h3>
@@ -38,6 +58,10 @@
           <li>Noqonuniy kesilishning oldi olinadi.</li>
           <li>O‘quvchilar IT ko‘nikmalarini real muammoga qo‘llaydi.</li>
         </ul>
+      </article>
+      <article class="about-card">
+        <h3>Kelajak</h3>
+        <p>Tuman va shahar miqyosida kengaytirish, Telegram-bot, sun’iy yo‘ldosh tasvirlari tahlili va barg rasmi orqali kasallikni aniqlovchi AI moduli.</p>
       </article>
     </div>
     <div class="hero-actions" style="margin-top:20px">

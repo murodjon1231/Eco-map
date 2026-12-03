@@ -728,6 +728,42 @@ def tree_status(tree_id):
     return redirect(url_for("daraxt_pasport", tree_id=tree_id))
 
 
+@app.route("/api/qidiruv")
+def api_qidiruv():
+    q = request.args.get("q", "").strip()
+    if not q:
+        return jsonify([])
+    like = f"%{q}%"
+    rows = query_all(
+        """
+        SELECT id, public_code, species_name, health_status, height_m, planted_year, photo_key
+        FROM trees
+        WHERE species_name LIKE ? OR public_code LIKE ?
+        ORDER BY id
+        LIMIT 8
+        """,
+        (like, like),
+    )
+    return jsonify(as_dicts(rows))
+
+
+@app.route("/api/tasodif")
+def api_tasodif():
+    row = query_one(
+        """
+        SELECT id, public_code, species_name, health_status, height_m,
+               planted_year, oxygen_kg, photo_key
+        FROM trees ORDER BY RANDOM() LIMIT 1
+        """
+    )
+    return jsonify(dict(row) if row else {})
+
+
+@app.route("/api/stat")
+def api_stat():
+    return jsonify(stats_dict())
+
+
 @app.route("/api/trees")
 def api_trees():
     rows = query_all(
